@@ -96,55 +96,38 @@ export const steps: Step[] = [
   {
     id: "claude-subscription",
     number: 1,
-    title: "Set Up Your Claude Account",
-    subtitle: "The AI brain that will power your agent",
+    title: "Set Up Your Claude Subscription",
+    subtitle: "The AI brain that powers your agent — no API key needed",
     emoji: "🧠",
-    time: "10 min",
+    time: "5 min",
     sections: [
       {
         type: "why",
-        text: "Your agent is powered by Claude — one of the most advanced AI systems available, made by a company called Anthropic. You'll need two things: a Claude account (like a regular subscription), and an \"API key\" — think of it as a secret password that lets your agent use Claude automatically behind the scenes."
-      },
-      {
-        type: "callout-blue",
-        label: "What's the difference between Claude.ai and the API?",
-        text: "Claude.ai (the website and desktop app) is where you chat with Claude yourself. The API is a separate connection that lets software — like your agent — use Claude automatically without you clicking anything. You need both. The desktop app is your co-pilot for this setup. The API key is how your agent will think."
-      },
-      {
-        type: "substep",
-        title: "Part A — Get a Claude.ai account (the desktop app)",
-        text: "1. Go to claude.ai/download on your computer\n2. Download and install the Claude desktop app — it installs just like any other app\n3. Open it and create an account, or sign in if you already have one\n4. The Claude Max plan ($20/month) is recommended — it gives you the best experience as your personal co-pilot during setup and daily use\n\nLeave the Claude desktop app open. You'll use it throughout this guide."
-      },
-      {
-        type: "substep",
-        title: "Part B — Create your Anthropic API account and get your API key",
-        text: "This is a separate account from your Claude.ai login. Think of it as the \"developer side\" of Anthropic."
-      },
-      {
-        type: "text",
-        text: "Follow these steps exactly:"
-      },
-      {
-        type: "checklist",
-        items: [
-          "Go to console.anthropic.com in your web browser",
-          "Click \"Sign Up\" and create an account (you can use the same email as your Claude.ai account)",
-          "Once logged in, click \"API Keys\" in the left sidebar",
-          "Click the \"+ Create Key\" button",
-          "Give it a name — type \"OpenClaw\" so you remember what it's for",
-          "A long code will appear that starts with sk-ant- followed by many letters and numbers",
-          "IMPORTANT: Copy this code RIGHT NOW and save it somewhere safe — a note in your phone, a sticky note, a document. You can only see it once. If you lose it, you'll have to make a new one."
-        ]
-      },
-      {
-        type: "substep",
-        title: "Part C — Add credits to your API account",
-        text: "The API usage is separate from your Claude.ai subscription. It's like a prepaid phone — you add money and it gets used as you go. Usage is very low for normal agent activity.\n\n1. In console.anthropic.com, click \"Billing\" in the left sidebar\n2. Click \"Add Credits\" and add $20 to start\n3. This will last most people 3-6 months of normal agent usage"
+        text: "Your agent is powered by Claude — one of the most advanced AI systems available, made by Anthropic. You'll connect your Claude subscription directly to OpenClaw during setup using a secure login. No API keys. No developer console. No extra accounts. Just your existing Claude subscription."
       },
       {
         type: "callout-green",
-        label: "💰 What this costs",
-        text: "Claude Max plan: $20/month (optional but recommended for the desktop co-pilot). API credits: ~$20 to start, lasts months. Most people spend less than $3-5/month in API credits once set up."
+        label: "✅ How it works (the easy version)",
+        text: "OpenClaw connects to your Claude subscription using a secure sign-in — the same way you'd log into an app using \"Sign in with Google.\" During the setup wizard (Step 5), a browser window will open, you'll sign in to your Claude account, and the connection is made automatically. That's it."
+      },
+      {
+        type: "callout-blue",
+        label: "What do I need right now?",
+        text: "Just a Claude account with an active subscription. The Claude Max plan ($20/month) is recommended — it gives you the strongest AI and the best experience as your co-pilot during setup and daily use."
+      },
+      {
+        type: "substep",
+        title: "Get the Claude desktop app — your co-pilot for this whole setup",
+        text: "1. Go to claude.ai/download in your browser\n2. Download and install the Claude desktop app — it installs like any other app\n3. Open it and sign in (or create an account if you don't have one yet)\n4. Leave it open — you'll use it every time something goes wrong or you need help"
+      },
+      {
+        type: "callout-amber",
+        label: "⚠️ Do NOT go to console.anthropic.com",
+        text: "You do not need to create an API key or add billing credits anywhere. That is a different, more technical setup path. OpenClaw connects to your Claude subscription directly — no developer console required."
+      },
+      {
+        type: "success-looks-like",
+        successText: "Claude desktop app is installed, open, and you're signed in. That's all you need for this step."
       }
     ]
   },
@@ -367,9 +350,9 @@ export const steps: Step[] = [
         text: "Now you'll run OpenClaw's setup wizard. This is an interactive guide that runs inside Terminal — it will ask you a series of questions and you'll answer them by pressing arrow keys and Enter. We'll walk through every prompt so you know exactly what to do."
       },
       {
-        type: "callout-amber",
-        label: "📋 Get your API key ready",
-        text: "In Step 1, you saved an API key that starts with sk-ant-... — find that now. You'll be asked to paste it during this step."
+        type: "callout-blue",
+        label: "What will happen during this step",
+        text: "The setup wizard will ask you to choose Anthropic and then open a browser window to sign in with your Claude account. That's how OpenClaw connects — no API key, no developer console."
       },
       {
         type: "code",
@@ -385,8 +368,9 @@ export const steps: Step[] = [
         items: [
           "\"QuickStart or Advanced?\" → Press Enter to select QuickStart (it's already highlighted)",
           "\"Model provider?\" → Use the down arrow key to highlight Anthropic, then press Enter",
-          "\"API Key?\" → Paste your sk-ant-... key here (right-click to paste, or Cmd+V on Mac / Ctrl+V on Windows), then press Enter",
-          "\"Default model?\" → Press Enter to accept the suggested model",
+          "\"Auth method?\" → Select Claude subscription (OAuth) — NOT \"API key\" — press Enter",
+          "A browser window opens automatically → sign in with your Claude account → click Authorize",
+          "Back in Terminal: \"Default model?\" → Press Enter to accept the suggested model",
           "\"Workspace location?\" → Press Enter to use the default location",
           "\"Install as daemon?\" → Press Enter to select Yes — this makes your agent start automatically"
         ]
