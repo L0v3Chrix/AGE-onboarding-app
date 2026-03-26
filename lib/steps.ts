@@ -41,7 +41,8 @@ export interface Step {
 }
 
 export const steps: Step[] = [
-  // ─── Step 0: Before you start ───────────────────────────────────
+
+  // ─── Step 0: Before you start ────────────────────────────────────
   {
     id: "before-you-start",
     number: 0,
@@ -57,12 +58,12 @@ export const steps: Step[] = [
       {
         type: "callout-blue",
         label: "What is an AI agent?",
-        text: "Think of it like hiring a very capable assistant who never sleeps, never forgets, and learns your preferences over time. You talk to it through a simple chat window — just like texting. It can write things for you, research topics, help you think through problems, and handle tasks you'd normally do yourself."
+        text: "Think of it like hiring a very capable assistant who never sleeps, never forgets, and learns your preferences over time. You talk to it through a chat window or your Discord server — just like messaging. It can write things for you, research topics, help you think through problems, and handle tasks you'd normally do yourself."
       },
       {
         type: "callout-green",
         label: "✅ What you'll have when this is done:",
-        text: "An AI agent running on your computer, powered by Claude (one of the world's most capable AI systems). It will know your name, your work, your priorities — and will get smarter the more you use it."
+        text: "An AI agent running on your computer, powered by Claude. It will know your name, your work, and your priorities. You'll be able to chat with it from your computer dashboard and from inside your Discord server — and it will get smarter the more you use it."
       },
       {
         type: "heading",
@@ -72,27 +73,28 @@ export const steps: Step[] = [
         type: "checklist",
         items: [
           "A Mac (macOS 12 or newer) OR a Windows PC (Windows 10 or 11)",
-          "An Anthropic account — we'll set this up in Step 1 (takes 5 minutes)",
-          "The Claude desktop app downloaded on your computer — get it at claude.ai/download",
-          "About 90 minutes of uninterrupted time — you can do it in sections",
+          "A Claude subscription — the Claude Max plan ($20/month) is recommended. Sign up at claude.ai",
+          "The Claude desktop app — download it at claude.ai/download",
+          "A Discord account — discord.com (free). You'll also need your own Discord server (free to create)",
+          "About 2 hours of uninterrupted time — you can do it in sections and come back",
           "A stable Wi-Fi connection",
-          "A place to save a password or \"key\" — like a note in your phone or a sticky note"
+          "Somewhere to temporarily save information — a note on your phone works fine"
         ]
       },
       {
         type: "callout-amber",
-        label: "⚠️ Important — read this before continuing",
-        text: "This guide will ask you to open an application called \"Terminal\" (on Mac) or \"Command Prompt\" (on Windows). These are normal programs that come with every computer. They look scary but they're just a text-based way to talk to your computer. You'll always be given the exact words to type — you never have to figure anything out yourself. We'll explain Terminal in detail in Step 2."
+        label: "⚠️ This guide will ask you to use Terminal",
+        text: "Several steps use an application called Terminal (on Mac) or Command Prompt (on Windows). These are normal programs built into every computer. You'll never have to figure out what to type — every command is provided word for word with a one-click copy button. We'll walk you through opening Terminal in Step 2."
       },
       {
         type: "callout-purple",
-        label: "💡 Your secret weapon: Claude desktop",
-        text: "Keep the Claude desktop app open the entire time you follow this guide. If anything goes wrong, copy the error message you see on screen and paste it into Claude: \"I'm setting up OpenClaw and got this error: [paste your error here]. What should I do?\" Claude will walk you through the exact fix. This is how you troubleshoot without needing any technical experience."
+        label: "💡 Your co-pilot: Claude desktop app",
+        text: "Keep the Claude desktop app open the entire time. When anything goes wrong, copy the error you see and paste it into Claude: \"I'm setting up OpenClaw and got this error: [paste]. What do I do?\" Claude will walk you through the fix. This resolves almost every issue without needing technical knowledge."
       }
     ]
   },
 
-  // ─── Step 1: Claude subscription ────────────────────────────────
+  // ─── Step 1: Claude subscription ─────────────────────────────────
   {
     id: "claude-subscription",
     number: 1,
@@ -103,52 +105,47 @@ export const steps: Step[] = [
     sections: [
       {
         type: "why",
-        text: "Your agent is powered by Claude — one of the most advanced AI systems available, made by Anthropic. You'll connect your Claude subscription directly to OpenClaw during setup using a secure login. No API keys. No developer console. No extra accounts. Just your existing Claude subscription."
+        text: "Your agent is powered by Claude, made by Anthropic. OpenClaw connects to your Claude subscription using a secure sign-in — exactly like clicking \"Sign in with Google\" on a website. You do not need to create API keys, visit any developer console, or add separate billing. Just a Claude subscription."
       },
       {
         type: "callout-green",
-        label: "✅ How it works (the easy version)",
-        text: "OpenClaw connects to your Claude subscription using a secure sign-in — the same way you'd log into an app using \"Sign in with Google.\" During the setup wizard (Step 5), a browser window will open, you'll sign in to your Claude account, and the connection is made automatically. That's it."
+        label: "✅ How the connection works",
+        text: "During the setup wizard (Step 5), OpenClaw will open a browser window and ask you to sign in to your Claude account. Once you do, the connection is made automatically. That's it. No codes to copy, no tokens to save."
       },
       {
         type: "callout-blue",
-        label: "What do I need right now?",
-        text: "Just a Claude account with an active subscription. The Claude Max plan ($20/month) is recommended — it gives you the strongest AI and the best experience as your co-pilot during setup and daily use."
+        label: "Which Claude plan do I need?",
+        text: "The Claude Max plan ($20/month) is recommended. It gives you access to Claude's most capable model and serves as your co-pilot throughout setup and daily use. Sign up at claude.ai if you haven't yet."
       },
       {
         type: "substep",
-        title: "Get the Claude desktop app — your co-pilot for this whole setup",
-        text: "1. Go to claude.ai/download in your browser\n2. Download and install the Claude desktop app — it installs like any other app\n3. Open it and sign in (or create an account if you don't have one yet)\n4. Leave it open — you'll use it every time something goes wrong or you need help"
+        title: "Install the Claude desktop app",
+        text: "1. Go to claude.ai/download in your web browser\n2. Download the app for your computer (Mac or Windows)\n3. Install it — it installs just like any other app\n4. Open it and sign in to your Claude account\n5. Leave it open — you'll use it throughout this entire guide"
       },
       {
         type: "callout-amber",
         label: "⚠️ Do NOT go to console.anthropic.com",
-        text: "You do not need to create an API key or add billing credits anywhere. That is a different, more technical setup path. OpenClaw connects to your Claude subscription directly — no developer console required."
+        text: "You do not need to visit the Anthropic developer console, create an API key, or add billing credits. That is a different, more technical path not required here. If someone told you to get an sk-ant-... key, that is not the correct SOP for this setup."
       },
       {
         type: "success-looks-like",
-        successText: "Claude desktop app is installed, open, and you're signed in. That's all you need for this step."
+        successText: "Claude desktop app is installed, open, and you're signed in to your Claude account. That's all this step requires."
       }
     ]
   },
 
-  // ─── Step 2: What is Terminal ────────────────────────────────────
+  // ─── Step 2: Terminal ─────────────────────────────────────────────
   {
     id: "what-is-terminal",
     number: 2,
-    title: "Open the Terminal (or Command Prompt)",
-    subtitle: "A normal part of every computer — not as scary as it looks",
+    title: "Open Terminal (or Command Prompt)",
+    subtitle: "The tool you'll use to install OpenClaw — not as scary as it looks",
     emoji: "⌨️",
     time: "5 min",
     sections: [
       {
         type: "why",
-        text: "Terminal (on Mac) and Command Prompt (on Windows) are built-in programs that let you talk to your computer by typing text instead of clicking icons. They've been part of every computer since the 1980s. They look intimidating but they work simply: you type a command, press Enter, and the computer does what you asked."
-      },
-      {
-        type: "callout-blue",
-        label: "Why can't I just click a button to install this?",
-        text: "OpenClaw is a developer tool — it's designed to be flexible and powerful, which means it installs through Terminal rather than an app store. Think of it like the difference between ordering from a menu (clicking) versus cooking yourself (Terminal). You have more control, and we'll give you every line to type word for word. You won't need to improvise anything."
+        text: "Terminal is a normal program that comes built into every Mac and Windows computer. Instead of clicking icons, you type commands. OpenClaw installs through Terminal because it's a powerful tool that needs more control than an app store can give. You'll always be given the exact words to type — you never have to figure anything out."
       },
       {
         type: "terminal-explainer"
@@ -159,56 +156,51 @@ export const steps: Step[] = [
           {
             type: "substep",
             title: "How to open Terminal on Mac",
-            text: "Method 1 — Spotlight Search (fastest):\n1. Press the Command key (⌘) and the Spacebar at the same time\n2. A search bar appears at the top of your screen\n3. Type: Terminal\n4. Press Enter when Terminal appears in the results\n\nMethod 2 — Applications folder:\n1. Click the Finder icon in your dock (the smiley face)\n2. Click \"Applications\" in the left sidebar\n3. Open the \"Utilities\" folder\n4. Double-click \"Terminal\""
+            text: "Fastest method — Spotlight:\n1. Press ⌘ (Command) and Spacebar at the same time\n2. Type: Terminal\n3. Press Enter when Terminal appears in the list\n\nAlternative:\n1. Open Finder → Applications → Utilities → double-click Terminal"
           },
           {
             type: "callout-green",
-            label: "✅ You'll know it worked when:",
-            text: "A window opens with a dark background and a blinking cursor. It will show your username followed by a % or $ symbol. That symbol just means \"ready for your next command.\""
+            label: "✅ It worked when:",
+            text: "A dark window opens with your computer name and a % or $ symbol. That symbol means \"ready for your next command.\""
           }
         ],
         win: [
           {
             type: "substep",
             title: "How to open Command Prompt on Windows",
-            text: "Method 1 — Start Menu (easiest):\n1. Click the Windows button (⊞) in the bottom-left corner of your screen\n2. Type: Command Prompt\n3. Click \"Command Prompt\" when it appears\n\nMethod 2 — Run dialog:\n1. Press the Windows key (⊞) and the letter R at the same time\n2. A small box appears — type: cmd\n3. Press Enter"
+            text: "1. Press the Windows key (⊞)\n2. Type: Command Prompt\n3. Click it when it appears\n\nAlternative:\n1. Press ⊞ + R → type: cmd → press Enter"
           },
           {
             type: "callout-green",
-            label: "✅ You'll know it worked when:",
-            text: "A black window opens with white text showing your username and a > symbol. That > just means \"ready for your next command.\""
+            label: "✅ It worked when:",
+            text: "A black window opens with a > symbol at the end. That > means \"ready for your next command.\""
           }
         ]
       },
       {
         type: "callout-amber",
-        label: "📌 Keep this window open",
-        text: "Don't close Terminal or Command Prompt. Every step from here uses it. If you accidentally close it, just reopen it using the same steps above — nothing will break."
+        label: "📌 Keep this window open the entire time",
+        text: "Every step from here uses Terminal. If you close it by accident, just reopen it — nothing breaks."
       },
       {
         type: "stuck-prompt",
-        stuckPrompt: "I'm trying to open Terminal on my Mac / Command Prompt on my Windows PC to set up OpenClaw. Can you walk me through finding and opening it?"
+        stuckPrompt: "I'm trying to open Terminal on my Mac (or Command Prompt on Windows) to set up OpenClaw. Can you walk me through finding it and what it looks like when it's open?"
       }
     ]
   },
 
-  // ─── Step 3: Install Node.js ─────────────────────────────────────
+  // ─── Step 3: Node.js ─────────────────────────────────────────────
   {
     id: "install-node",
     number: 3,
     title: "Install Node.js",
-    subtitle: "The engine that makes OpenClaw run",
+    subtitle: "The engine OpenClaw runs on — takes 5 minutes",
     emoji: "⚙️",
     time: "10 min",
     sections: [
       {
         type: "why",
-        text: "Node.js is a piece of software that OpenClaw needs to run — like how Microsoft Word needs Windows or macOS to work. You install it once and never have to think about it again. It doesn't show up in your regular apps — it just runs quietly in the background."
-      },
-      {
-        type: "callout-blue",
-        label: "What exactly is Node.js?",
-        text: "Node.js is a \"runtime environment\" — software that lets your computer run certain kinds of programs. OpenClaw is built with it. You're not learning programming, you're just installing a tool that OpenClaw needs. Installing it takes about 5 minutes and involves clicking through a standard installer."
+        text: "Node.js is software that OpenClaw is built on — like how an app needs iOS or Android to run. You install it once, it runs invisibly in the background, and you never need to touch it again. Installation is a standard download-and-click process."
       },
       {
         type: "platform-split",
@@ -216,43 +208,43 @@ export const steps: Step[] = [
           {
             type: "substep",
             title: "Install Node.js on Mac",
-            text: "1. Go to nodejs.org in your web browser\n2. You'll see a big green download button — click the one that says \"LTS\" (Long Term Support). LTS means it's the stable, recommended version.\n3. A file ending in .pkg will download\n4. Double-click that file to open it\n5. Click through the installer — click Continue, Agree, Install on each screen\n6. It will ask for your Mac password — this is normal and required for installing software\n7. Click Close when the installation finishes"
+            text: "1. Go to nodejs.org in your browser\n2. Click the big green LTS button (LTS = stable, recommended version)\n3. A .pkg file downloads — double-click it\n4. Click Continue → Agree → Install\n5. Enter your Mac password when asked — this is normal and required\n6. Click Close when the installer finishes"
+          },
+          {
+            type: "callout-amber",
+            label: "⚠️ If you see a permission error during install",
+            text: "Your Mac account may not have Administrator access. If the installer fails, paste this error into Claude desktop and say \"I'm installing Node.js on a Mac without Admin access for OpenClaw setup. How do I install it in my home folder instead?\""
           }
         ],
         win: [
           {
             type: "substep",
             title: "Install Node.js on Windows",
-            text: "1. Go to nodejs.org in your web browser\n2. Click the big green download button labeled \"LTS\" (Long Term Support)\n3. A file ending in .msi will download\n4. Double-click that file to run it\n5. Click Next through the installer screens — all default settings are correct\n6. Click Install — Windows may ask for permission, click Yes\n7. Click Finish when done"
+            text: "1. Go to nodejs.org in your browser\n2. Click the big green LTS button to download\n3. Run the .msi file\n4. Click Next → Next → Install (all defaults are correct)\n5. Click Yes if Windows asks for permission\n6. Click Finish when done"
           }
         ]
       },
       {
         type: "heading",
-        title: "Verify the installation worked"
-      },
-      {
-        type: "text",
-        text: "Now go back to the Terminal window you opened in Step 2. Type exactly this and press Enter:"
+        title: "Verify it worked"
       },
       {
         type: "code",
-        codeLabel: "Type this in Terminal, then press Enter",
+        codeLabel: "Type this in Terminal, press Enter",
         code: "node --version"
       },
       {
-        type: "callout-green",
-        label: "✅ Success looks like:",
-        text: "A version number appears on the next line, like: v22.14.0 or v24.1.0 — the exact number doesn't matter, as long as something appears. Your computer is now ready for OpenClaw."
+        type: "success-looks-like",
+        successText: "A number appears like v22.14.0 or v24.x.x — exact number doesn't matter. Node.js is ready."
       },
       {
         type: "callout-red",
         label: "❌ If you see: command not found",
-        text: "Close Terminal completely and reopen it (the installer sometimes needs a fresh start). Try the command again. Still not working? Copy the error and paste it into Claude desktop."
+        text: "Close Terminal completely, reopen it, and try again. The installer sometimes needs a fresh Terminal session to take effect. Still failing? Copy the error and paste it into Claude desktop."
       },
       {
         type: "stuck-prompt",
-        stuckPrompt: "I just installed Node.js and ran the command 'node --version' in Terminal on my [Mac/Windows]. Here's what I see: [paste what you see]. Am I done correctly? What should I do next?"
+        stuckPrompt: "I just installed Node.js and ran 'node --version' in Terminal for OpenClaw setup. Here's what I see: [paste what you see]. Did it work? What do I do next?"
       }
     ]
   },
@@ -262,97 +254,79 @@ export const steps: Step[] = [
     id: "install-openclaw",
     number: 4,
     title: "Install OpenClaw",
-    subtitle: "One command does everything",
+    subtitle: "One command downloads and sets up everything",
     emoji: "🦞",
     time: "5 min",
     sections: [
       {
         type: "why",
-        text: "Now you'll install OpenClaw itself. This is done with a single line of text that you paste into Terminal. What happens when you run it: your computer connects to the OpenClaw website, downloads the software, and sets it up automatically. You don't have to understand how it works — just paste it and let it run."
+        text: "This single command connects to the OpenClaw website, downloads the software, and installs it automatically. You'll see text scrolling by — that's normal. Don't close Terminal while it runs. When the cursor reappears, it's done."
       },
       {
         type: "callout-amber",
-        label: "⏱ This will take 1-3 minutes",
-        text: "You'll see a lot of text scrolling by. That's completely normal — it's just showing you what it's doing. Don't close Terminal while this is running. When it stops scrolling and shows your cursor again, it's done."
+        label: "⏱ Takes 1–3 minutes",
+        text: "The scrolling text is OpenClaw showing you what it's doing. Normal. Don't close Terminal."
       },
       {
         type: "platform-split",
         mac: [
           {
             type: "code",
-            codeLabel: "Mac — paste this into Terminal, then press Enter",
+            codeLabel: "Mac — paste this into Terminal, press Enter",
             code: "curl -fsSL https://openclaw.ai/install.sh | bash"
           },
           {
             type: "callout-blue",
-            label: "What does this command do?",
-            text: "curl is a tool that downloads files. fsSL are settings that make the download quiet and safe. https://openclaw.ai/install.sh is the install script from OpenClaw's official website. | bash means \"run whatever you just downloaded.\" This is the standard way developer software installs on Mac."
+            label: "What this command does",
+            text: "curl downloads a file. The address points to OpenClaw's official install script. | bash runs it. This is how nearly all developer tools install on Mac."
           }
         ],
         win: [
           {
             type: "substep",
-            title: "Windows users — open PowerShell first",
-            text: "For Windows, you need to use PowerShell instead of Command Prompt for this step.\n\n1. Click the Windows button (⊞)\n2. Type: PowerShell\n3. Right-click on \"Windows PowerShell\" and click \"Run as administrator\"\n4. Click Yes if Windows asks for permission"
+            title: "Windows: switch to PowerShell for this step",
+            text: "1. Press the Windows key (⊞)\n2. Type: PowerShell\n3. Right-click → Run as administrator\n4. Click Yes"
           },
           {
             type: "code",
-            codeLabel: "Windows PowerShell — paste this, then press Enter",
+            codeLabel: "Windows PowerShell — paste this, press Enter",
             code: "iwr -useb https://openclaw.ai/install.ps1 | iex"
-          },
-          {
-            type: "callout-blue",
-            label: "What does this command do?",
-            text: "iwr downloads a file from the internet. -useb makes the download secure. https://openclaw.ai/install.ps1 is OpenClaw's official Windows install script. | iex means \"run what you just downloaded.\" This is the standard way software installs on Windows via PowerShell."
           }
         ]
       },
       {
-        type: "heading",
-        title: "Confirm OpenClaw installed correctly"
-      },
-      {
-        type: "text",
-        text: "When the text stops scrolling, type this and press Enter:"
-      },
-      {
         type: "code",
-        codeLabel: "Type this, press Enter",
+        codeLabel: "Verify it installed — type this, press Enter",
         code: "openclaw --version"
       },
       {
         type: "success-looks-like",
-        successText: "A version number appears, like 1.4.2 or similar. OpenClaw is installed."
+        successText: "A version number appears (like 1.4.2). OpenClaw is installed."
       },
       {
         type: "callout-red",
         label: "❌ If you see: command not found",
-        text: "Close Terminal completely and open a fresh one. Run the version check again. If it still fails, copy everything you see and paste it into Claude desktop — describe what step you're on."
+        text: "Close Terminal, reopen it fresh, and try the version check again. If it still fails, copy everything you see and paste it into Claude desktop."
       },
       {
         type: "stuck-prompt",
-        stuckPrompt: "I just ran the OpenClaw install command on my [Mac/Windows] and here's what I see in Terminal: [paste everything you see]. Did it work? What should I do next?"
+        stuckPrompt: "I ran the OpenClaw install command and here's what I see in Terminal: [paste everything]. Did it work? What should I do next?"
       }
     ]
   },
 
-  // ─── Step 5: Run setup wizard ─────────────────────────────────────
+  // ─── Step 5: Setup wizard ─────────────────────────────────────────
   {
     id: "run-setup",
     number: 5,
     title: "Run the Setup Wizard",
-    subtitle: "Connect Claude and configure your agent",
+    subtitle: "Connect Claude to OpenClaw — browser sign-in, no keys needed",
     emoji: "🔧",
     time: "5 min",
     sections: [
       {
         type: "why",
-        text: "Now you'll run OpenClaw's setup wizard. This is an interactive guide that runs inside Terminal — it will ask you a series of questions and you'll answer them by pressing arrow keys and Enter. We'll walk through every prompt so you know exactly what to do."
-      },
-      {
-        type: "callout-blue",
-        label: "What will happen during this step",
-        text: "The setup wizard will ask you to choose Anthropic and then open a browser window to sign in with your Claude account. That's how OpenClaw connects — no API key, no developer console."
+        text: "The setup wizard runs inside Terminal and asks you a few questions using arrow keys and Enter. At one point a browser window will open — you'll sign in to your Claude account. That's how the connection is made. Nothing to copy or save."
       },
       {
         type: "code",
@@ -361,57 +335,63 @@ export const steps: Step[] = [
       },
       {
         type: "text",
-        text: "The wizard will start. Here's exactly what you'll see and what to do for each prompt:"
+        text: "Follow each prompt exactly:"
       },
       {
         type: "checklist",
         items: [
-          "\"QuickStart or Advanced?\" → Press Enter to select QuickStart (it's already highlighted)",
-          "\"Model provider?\" → Use the down arrow key to highlight Anthropic, then press Enter",
-          "\"Auth method?\" → Select Claude subscription (OAuth) — NOT \"API key\" — press Enter",
-          "A browser window opens automatically → sign in with your Claude account → click Authorize",
-          "Back in Terminal: \"Default model?\" → Press Enter to accept the suggested model",
-          "\"Workspace location?\" → Press Enter to use the default location",
-          "\"Install as daemon?\" → Press Enter to select Yes — this makes your agent start automatically"
+          "\"QuickStart or Advanced?\" → Press Enter (QuickStart is already selected)",
+          "\"Model provider?\" → Arrow down to Anthropic, press Enter",
+          "\"Auth method?\" → Select Claude subscription (OAuth) — NOT API key — press Enter",
+          "Browser window opens automatically → sign in with your Claude account → click Authorize",
+          "Return to Terminal: \"Default model?\" → Press Enter",
+          "\"Workspace location?\" → Press Enter (use the default)",
+          "\"Install as daemon?\" → Press Enter for Yes"
         ]
       },
       {
         type: "callout-blue",
         label: "What is a daemon?",
-        text: "A daemon (pronounced \"dee-mon\") is a program that runs quietly in the background. By installing OpenClaw as a daemon, your agent will start automatically every time your computer turns on — you won't need to launch it manually."
+        text: "A daemon is a program that runs quietly in the background. On Mac, this means your agent starts automatically when you log in. On Windows, this registers OpenClaw as a background service. Either way, your agent is always on — you don't have to launch it manually."
       },
       {
-        type: "heading",
-        title: "Confirm your agent is running"
+        type: "callout-amber",
+        label: "⚠️ Windows users — daemon setup note",
+        text: "On Windows, installing as a daemon requires Administrator permission. If you see a permission error, right-click Command Prompt → Run as administrator, then run the onboard command again."
       },
       {
         type: "code",
-        codeLabel: "Type this, press Enter",
+        codeLabel: "Verify your agent is running",
         code: "openclaw gateway status"
       },
       {
         type: "success-looks-like",
-        successText: "You see: Gateway listening on port 18789 — your agent is live and running."
+        successText: "You see: Gateway listening on port 18789 — your agent is live and running in the background."
+      },
+      {
+        type: "callout-blue",
+        label: "Does my agent keep running when I close my laptop?",
+        text: "On Mac: when you close the lid, your Mac goes to sleep and the agent pauses. It resumes automatically when you open the lid. On Windows: same behavior. If your computer is fully shut down, the agent stops — it restarts automatically when you log back in. Your agent is always available when your computer is awake."
       },
       {
         type: "stuck-prompt",
-        stuckPrompt: "I'm running the OpenClaw setup wizard with the command 'openclaw onboard --install-daemon' and something went wrong. Here's what I see in Terminal: [paste everything you see]. What should I do?"
+        stuckPrompt: "I'm running 'openclaw onboard --install-daemon' to set up OpenClaw and something went wrong. Here's what I see in Terminal: [paste everything]. What should I do?"
       }
     ]
   },
 
-  // ─── Step 6: Open dashboard ───────────────────────────────────────
+  // ─── Step 6: Dashboard ────────────────────────────────────────────
   {
     id: "open-dashboard",
     number: 6,
-    title: "Open Your Agent's Dashboard",
-    subtitle: "Your home base for talking to your agent",
+    title: "Open the Dashboard",
+    subtitle: "Your first conversation with your agent",
     emoji: "💬",
     time: "3 min",
     sections: [
       {
         type: "why",
-        text: "Your agent is running, but you need a way to talk to it. The dashboard is a web page that opens in your browser — it looks just like a chat app. You type messages, your agent responds. That's it."
+        text: "The dashboard opens in your browser and looks like a chat app. This is where you'll talk to your agent from your computer. In the next step you'll also connect Discord so you can message it from your phone or anywhere."
       },
       {
         type: "code",
@@ -419,135 +399,256 @@ export const steps: Step[] = [
         code: "openclaw dashboard"
       },
       {
-        type: "text",
-        text: "Your web browser will open automatically to a dark-themed chat interface. This is your agent's home. Type a greeting and press Enter:"
-      },
-      {
         type: "callout-blue",
         label: "Try saying:",
-        text: "\"Hello! I just finished setting you up. What can you help me with?\""
+        text: "\"Hello! I just set you up. What can you help me with?\""
       },
       {
         type: "success-looks-like",
-        successText: "Your agent responds in the chat window. It's working. You now have a running AI agent."
+        successText: "Your agent responds in the chat. It's live. You now have a working AI agent."
       },
       {
         type: "callout-green",
         label: "📌 Bookmark this page",
-        text: "Add this page to your browser bookmarks right now. The address is usually http://localhost:18789 — this is how you'll open your agent from your computer going forward. You don't need to type that Terminal command again — just open the bookmark."
-      },
-      {
-        type: "callout-amber",
-        label: "What your agent knows right now",
-        text: "Not much about you yet. It's intelligent and capable, but it doesn't know your name, your work, or your preferences. The next step fixes that — and it's the most important step of all."
+        text: "The address is http://localhost:18789 — bookmark it now. This is how you open the dashboard going forward. No Terminal needed, just the bookmark."
       }
     ]
   },
 
-  // ─── Step 7: Hatch your agent ────────────────────────────────────
+  // ─── Step 7: Discord ─────────────────────────────────────────────
+  {
+    id: "discord-setup",
+    number: 7,
+    title: "Connect Discord",
+    subtitle: "Message your agent from your Discord server",
+    emoji: "💬",
+    time: "20 min",
+    sections: [
+      {
+        type: "why",
+        text: "Discord lets you message your agent from anywhere — your phone, your computer, any device. Your agent shows up as a bot in your Discord server. You message it, it responds. This is the main way you'll interact with your agent day-to-day."
+      },
+      {
+        type: "callout-blue",
+        label: "What you need before starting this step",
+        text: "A Discord account (free at discord.com) and your own Discord server. If you don't have a server yet, create one: open Discord → click the + button on the left sidebar → Create My Own → For me and my friends → give it a name → Create."
+      },
+
+      {
+        type: "heading",
+        title: "Part 1 — Create a Discord Application and Bot"
+      },
+      {
+        type: "substep",
+        title: "1. Go to the Discord Developer Portal",
+        text: "Go to discord.com/developers/applications in your browser.\n\nYou must be logged in to your Discord account. If you see a sign-in page, sign in first."
+      },
+      {
+        type: "substep",
+        title: "2. Create a New Application",
+        text: "1. Click the blue New Application button in the top right\n2. Give it a name — \"OpenClaw\" or whatever you want to call your agent\n3. Agree to the Terms of Service\n4. Click Create"
+      },
+      {
+        type: "substep",
+        title: "3. Set up the Bot",
+        text: "1. In the left sidebar, click Bot\n2. You'll see a Username field — change it to whatever you want your agent called in Discord (like \"Daniel\" or \"My Agent\")\n3. Scroll down to Privileged Gateway Intents\n4. Turn ON all three of these switches:\n   • Message Content Intent — REQUIRED (without this, your bot can't read messages)\n   • Server Members Intent — REQUIRED (needed for the agent to know who's who)\n   • Presence Intent — turn this on too\n5. Click Save Changes at the bottom"
+      },
+      {
+        type: "substep",
+        title: "4. Get your Bot Token",
+        text: "Still on the Bot page:\n1. Scroll back to the top\n2. Click the Reset Token button\n3. It may ask you to confirm with your Discord password — do that\n4. A long string of letters and numbers appears — this is your Bot Token\n5. Click Copy and immediately save it somewhere safe (a note on your phone)\n\nIMPORTANT: This token is like a password. Never share it with anyone. Never paste it into a chat message or email."
+      },
+      {
+        type: "callout-red",
+        label: "❌ If you don't see the token after clicking Reset Token",
+        text: "The token only shows once. If you missed it, click Reset Token again to generate a new one. The old one stops working — use only the new one."
+      },
+
+      {
+        type: "heading",
+        title: "Part 2 — Add the Bot to Your Discord Server"
+      },
+      {
+        type: "substep",
+        title: "5. Generate the invite link",
+        text: "1. In the left sidebar, click OAuth2\n2. Scroll down to OAuth2 URL Generator\n3. Under Scopes, check both of these boxes:\n   • bot\n   • applications.commands\n4. A Bot Permissions section appears below — check all of these:\n   • View Channels\n   • Send Messages\n   • Read Message History\n   • Embed Links\n   • Attach Files\n5. Scroll to the very bottom — you'll see a long Generated URL\n6. Click Copy"
+      },
+      {
+        type: "substep",
+        title: "6. Add the bot to your server",
+        text: "1. Paste the URL you just copied into your browser and press Enter\n2. A Discord page opens asking which server to add the bot to\n3. Select your server from the dropdown\n4. Click Continue\n5. Click Authorize\n6. Complete any verification if asked"
+      },
+      {
+        type: "success-looks-like",
+        successText: "Open your Discord server — you should see your bot in the member list on the right side, shown as offline. That's correct for now."
+      },
+
+      {
+        type: "heading",
+        title: "Part 3 — Get Your Discord IDs"
+      },
+      {
+        type: "substep",
+        title: "7. Enable Developer Mode in Discord",
+        text: "You need Developer Mode on to copy the IDs that OpenClaw needs.\n\n1. In Discord, click the gear icon (⚙) next to your username at the bottom left\n2. Click Advanced in the left sidebar\n3. Toggle on Developer Mode\n4. Close settings"
+      },
+      {
+        type: "substep",
+        title: "8. Copy your Server ID",
+        text: "1. In Discord, right-click your server icon in the left sidebar\n2. Click Copy Server ID\n3. Save this number — it looks like: 1234567890123456789"
+      },
+      {
+        type: "substep",
+        title: "9. Copy your User ID",
+        text: "1. In Discord, right-click your own profile picture or username anywhere in the server\n2. Click Copy User ID\n3. Save this number too"
+      },
+      {
+        type: "callout-amber",
+        label: "📋 You should now have 3 things saved:",
+        text: "1. Bot Token (the long string from Step 4)\n2. Server ID (from Step 8)\n3. Your User ID (from Step 9)\n\nYou need all three for the next part."
+      },
+
+      {
+        type: "heading",
+        title: "Part 4 — Connect Discord to OpenClaw"
+      },
+      {
+        type: "substep",
+        title: "10. Allow DMs from server members",
+        text: "For Discord to work correctly with OpenClaw, make sure DMs are enabled on your server:\n1. Right-click your server icon\n2. Click Privacy Settings\n3. Make sure Direct Messages is toggled ON"
+      },
+      {
+        type: "substep",
+        title: "11. Set your Bot Token in OpenClaw",
+        text: "Go back to Terminal. You'll run three commands. Replace YOUR_BOT_TOKEN with the token you saved (paste it in, replacing that placeholder text)."
+      },
+      {
+        type: "code",
+        codeLabel: "Command 1 — set your token as an environment variable (replace YOUR_BOT_TOKEN)",
+        code: "export DISCORD_BOT_TOKEN=\"YOUR_BOT_TOKEN\""
+      },
+      {
+        type: "code",
+        codeLabel: "Command 2 — register the token with OpenClaw",
+        code: "openclaw config set channels.discord.token --ref-provider default --ref-source env --ref-id DISCORD_BOT_TOKEN"
+      },
+      {
+        type: "code",
+        codeLabel: "Command 3 — enable Discord",
+        code: "openclaw config set channels.discord.enabled true --strict-json"
+      },
+      {
+        type: "substep",
+        title: "12. Finish setup with your Server ID and User ID",
+        text: "Now tell your agent (in the browser dashboard) to finish the Discord connection. Copy this message, fill in your real IDs, and send it:"
+      },
+      {
+        type: "code",
+        codeLabel: "Send this in the dashboard chat (replace the IDs with your real numbers)",
+        code: "I already set my Discord bot token in config. Please finish Discord setup with User ID [YOUR USER ID] and Server ID [YOUR SERVER ID]."
+      },
+      {
+        type: "substep",
+        title: "13. Restart the gateway",
+        text: "After your agent confirms the setup, restart OpenClaw to apply everything:"
+      },
+      {
+        type: "code",
+        codeLabel: "Restart OpenClaw",
+        code: "openclaw gateway restart"
+      },
+      {
+        type: "success-looks-like",
+        successText: "Go to your Discord server and send a message mentioning your bot (type @YourBotName hello). Your agent should respond. Your bot will also show as online in the member list."
+      },
+      {
+        type: "stuck-prompt",
+        stuckPrompt: "I'm setting up Discord for OpenClaw. I'm on step [describe which step] and here's what happened: [describe the issue or paste what you see]. What should I do?"
+      }
+    ]
+  },
+
+  // ─── Step 8: Hatch your agent ────────────────────────────────────
   {
     id: "hatch-agent",
-    number: 7,
+    number: 8,
     title: "Hatch Your Agent",
-    subtitle: "Turn a generic AI into YOUR personal assistant",
+    subtitle: "Turn a generic AI into your personal assistant",
     emoji: "🪪",
     time: "20 min",
     sections: [
       {
         type: "why",
-        text: "Right now your agent is like a brand new employee who's incredibly smart but knows nothing about you or your work. This step is how you onboard them. You'll create two files that your agent reads at the start of every conversation — so it always knows who it's working with."
+        text: "Right now your agent is smart but knows nothing about you. This step creates two files your agent reads at the start of every conversation — so it always knows who it's working with, how to talk to you, and what matters to you."
       },
       {
         type: "callout-purple",
         label: "The Dossier Method",
-        text: "Instead of filling out a form, you're going to use Claude (the desktop app) to write your agent's \"personality file\" for you — based on everything Claude already knows about you from your conversations together. Then you'll paste it into a file on your computer. Your agent reads that file every time it wakes up."
+        text: "You'll use the Claude desktop app to write your agent's personality file — based on everything Claude already knows about you from your conversations together. Then paste it into a file on your computer. Your agent reads it every time it starts."
       },
       {
         type: "substep",
         title: "Part 1 — Generate your SOUL.md using Claude desktop",
-        text: "Open the Claude desktop app on your computer. Start a new conversation. Copy the prompt below and paste the whole thing into Claude."
+        text: "Open the Claude desktop app. Start a new conversation. Copy the prompt below and paste the whole thing into Claude."
       },
       {
         type: "code",
-        codeLabel: "Copy this entire prompt → paste it into Claude desktop",
+        codeLabel: "Copy this prompt → paste it into Claude desktop → send it",
         code: `I'm setting up a personal AI agent on my computer called OpenClaw.
-I need you to create a file called SOUL.md that defines how my agent 
+I need you to write a file called SOUL.md that defines how my agent 
 should behave and what it should know about me.
 
 Based on everything you know about me from our conversations, write 
 a complete SOUL.md file that includes:
 
-1. WHO I AM
-   - My name, what I do, my background
-   - My business or work situation
+1. WHO I AM — my name, what I do, my background and work
+2. HOW TO WORK WITH ME — when I'm productive, how I think, 
+   what communication style works for me, what frustrates me
+3. MY CURRENT PRIORITIES — what I'm actively working on, 
+   what I want to achieve in the next 30-90 days
+4. MY CONTEXT — important relationships, lifestyle, values
+5. HOW TO TALK TO ME — tone, energy, when to be brief vs deep
+6. WHAT I NEED MOST — my biggest time drains, repeated tasks,
+   things I always let slip
+7. RULES — things this agent should never say or do
 
-2. HOW TO WORK WITH ME
-   - When I'm most productive and how I think
-   - How I prefer information delivered (brief or detailed? bullets or paragraphs?)
-   - What communication style works best for me
-   - What frustrates or slows me down
-
-3. MY CURRENT PRIORITIES
-   - What I'm actively working on right now
-   - What I'm trying to achieve in the next 30-90 days
-
-4. MY CONTEXT
-   - Important relationships, family situation, lifestyle
-   - Values that should guide how the agent helps me
-
-5. HOW TO TALK TO ME
-   - Tone: formal or casual?
-   - Energy: match my mood or stay steady?
-   - When to be brief vs when to go deep
-
-6. WHAT I NEED MOST
-   - My biggest bottlenecks
-   - Tasks I repeat often that could be automated
-   - Things I always forget or let slip
-
-7. RULES — NEVER DO THESE
-   - Things that would annoy, frustrate, or be unhelpful for me specifically
-
-Make it specific and personal — not generic. Write it as a Markdown 
-document with clear headers. This file will be read by my AI agent 
-at the start of every conversation.`
+Write it as a Markdown document with clear headers.
+Make it specific to me — not generic.
+This file is read by my AI agent at the start of every conversation.`
       },
       {
         type: "callout-blue",
-        label: "What Claude will do",
-        text: "Claude will write a personalized dossier based on your actual conversation history together. If you're new to Claude, it will still write a solid starting template — you can edit it after. Either way, copy everything Claude writes."
+        label: "What if Claude says it doesn't know enough about me?",
+        text: "That's fine — Claude will still write a useful starting template. Fill in what you can, and improve it over time. The more you use your agent, the better your SOUL.md will become."
       },
       {
         type: "substep",
-        title: "Part 2 — Save SOUL.md to your agent's workspace",
-        text: "Go back to Terminal. Type this and press Enter:"
+        title: "Part 2 — Save SOUL.md to your workspace",
+        text: "Copy everything Claude wrote. Then go to Terminal and type this:"
       },
       {
         type: "code",
-        codeLabel: "Open SOUL.md for editing",
+        codeLabel: "Open your SOUL.md file for editing",
         code: "nano ~/.openclaw/workspace/SOUL.md"
       },
       {
         type: "callout-blue",
-        label: "What just happened?",
-        text: "A text editor called nano opened inside Terminal. It looks different but works simply: you can type and paste, and there are commands at the bottom shown with the ^ symbol (which means the Control key on your keyboard)."
-      },
-      {
-        type: "text",
-        text: "Paste everything Claude wrote (Cmd+V on Mac, Ctrl+V on Windows). Then save and close:"
+        label: "What is nano?",
+        text: "Nano is a simple text editor that runs inside Terminal. It looks plain but works simply — you can type and paste. The commands shown at the bottom use ^ which means the Control key on your keyboard."
       },
       {
         type: "checklist",
         items: [
-          "Press Ctrl+X (hold Control, press X) — nano asks if you want to save",
-          "Press Y to say yes",
+          "Paste what Claude wrote — Cmd+V on Mac, Ctrl+V on Windows",
+          "Press Ctrl+X to exit",
+          "Press Y to save",
           "Press Enter to confirm the filename"
         ]
       },
       {
         type: "substep",
         title: "Part 3 — Create your USER.md",
-        text: "This is a shorter \"fact sheet\" about you. Open it for editing:"
+        text: "This is a short fact-sheet your agent checks every session. Open it:"
       },
       {
         type: "code",
@@ -555,45 +656,37 @@ at the start of every conversation.`
         code: "nano ~/.openclaw/workspace/USER.md"
       },
       {
-        type: "text",
-        text: "Copy the template below, paste it into the editor, and fill in your real information:"
-      },
-      {
         type: "code",
-        codeLabel: "Paste this template → fill in your details → save",
+        codeLabel: "Paste this template, fill in your details, then save (Ctrl+X → Y → Enter)",
         code: `# USER.md — Who I Am
 
 - **Name:** [Your full name]
 - **What to call me:** [First name or nickname]
 - **Role:** [Your job title or what you do]
 - **Business:** [What your business does in one sentence]
-- **Location & Timezone:** [City, State — Timezone, e.g. Austin TX — CST]
+- **Location & Timezone:** [City, State — Timezone]
 
 ## What I'm Working On Right Now
-[Describe your main project or focus — 2-4 sentences]
+[Your main project or focus — 2-4 sentences]
 
 ## My Top 3 Priorities This Month
 1. [Most important thing]
-2. [Second most important]
-3. [Third]
+2. [Second priority]
+3. [Third priority]
 
 ## How I Work Best
-[1-2 sentences about when you're productive and how you think]
+[When are you productive? How do you think?]
 
 ## What I Need Help With Most
-[What tasks eat your time? What do you keep forgetting?]
+[What eats your time? What do you keep dropping?]
 
 ## What Drives Me Crazy
 [What should your agent avoid doing or saying?]`
       },
       {
-        type: "text",
-        text: "Save and close: Ctrl+X → Y → Enter"
-      },
-      {
         type: "substep",
-        title: "Part 4 — Test that it worked",
-        text: "Go to your agent's dashboard (the browser tab you bookmarked). Type this:"
+        title: "Part 4 — Test it",
+        text: "Go to your dashboard or Discord and send this message to your agent:"
       },
       {
         type: "callout-blue",
@@ -602,127 +695,124 @@ at the start of every conversation.`
       },
       {
         type: "success-looks-like",
-        successText: "Your agent responds with specific details about you — your name, your work, your priorities. If it does this, your agent is fully hatched. This is the moment everything clicks."
+        successText: "Your agent responds with specific details about you — your name, your work, your priorities. If it knows who you are, the hatching worked."
       },
       {
         type: "stuck-prompt",
-        stuckPrompt: "I'm setting up my AI agent's SOUL.md file in OpenClaw. I ran 'nano ~/.openclaw/workspace/SOUL.md' in Terminal but something seems wrong. Here's what I see: [describe or paste what you see]. What should I do?"
+        stuckPrompt: "I'm setting up the SOUL.md file for my OpenClaw agent. I ran 'nano ~/.openclaw/workspace/SOUL.md' in Terminal and something isn't right. Here's what I see: [describe or paste]. What should I do?"
       }
     ]
   },
 
-  // ─── Step 8: Memory ───────────────────────────────────────────────
+  // ─── Step 9: Memory ───────────────────────────────────────────────
   {
     id: "memory",
-    number: 8,
+    number: 9,
     title: "Add Long-Term Memory",
-    subtitle: "So your agent remembers things across conversations",
+    subtitle: "So your agent remembers across every conversation",
     emoji: "🧩",
     time: "8 min",
     sections: [
       {
         type: "why",
-        text: "By default, your agent writes notes about your conversations in a file on your computer. But there's a better option: Supermemory — a searchable memory system that lets your agent find and recall important things from months ago, not just recent sessions."
+        text: "Without memory, your agent forgets everything when a conversation ends. With Supermemory, it can recall things you told it months ago. Tell it once that your biggest client hates email — it'll remember that forever."
       },
       {
         type: "callout-blue",
         label: "What is Supermemory?",
-        text: "Imagine a searchable notebook that your agent can flip through instantly. When you tell your agent \"remember that my biggest client is ABC Company and they care about price above everything\" — Supermemory stores that. Six months from now, when you're working on something related, your agent can find and use that memory automatically."
+        text: "A searchable memory bank your agent can query instantly. When you say \"remember that [important thing]\" — Supermemory stores it. Next month your agent can find and use it automatically."
       },
       {
-        type: "substep",
-        title: "Get your free Supermemory API key",
-        text: "1. Go to supermemory.ai in your browser\n2. Click Sign Up and create a free account\n3. Once logged in, click Settings → API Keys\n4. Click Create Key\n5. Copy the key that appears and save it (same as you did with the Claude key)"
-      },
-      {
-        type: "substep",
-        title: "Connect Supermemory to OpenClaw",
-        text: "Go back to Terminal and type this:"
+        type: "checklist",
+        items: [
+          "Go to supermemory.ai in your browser",
+          "Click Sign Up → create a free account",
+          "Once logged in: click Settings → API Keys → Create Key",
+          "Copy the key that appears and save it to a note on your phone"
+        ]
       },
       {
         type: "code",
-        codeLabel: "Type this, press Enter",
+        codeLabel: "Connect Supermemory to OpenClaw — type this, press Enter",
         code: "openclaw configure --section supermemory"
       },
       {
         type: "text",
-        text: "A prompt will appear asking for your Supermemory API key. Paste the key you just saved and press Enter."
+        text: "When prompted, paste your Supermemory key and press Enter."
       },
       {
-        type: "callout-green",
-        label: "✅ Done. Here's how to use it:",
-        text: "Tell your agent: \"Remember that [important thing].\" It will store it. Later you can ask: \"What do you remember about [topic]?\" and it will search and surface the relevant memory. You can also say \"Remember everything we discussed about [project]\" and it will store a summary of your conversation."
+        type: "success-looks-like",
+        successText: "Configuration saved. Tell your agent: \"Remember that [important thing].\" Ask later: \"What do you remember about [topic]?\" It will find it."
       }
     ]
   },
 
-  // ─── Step 9: Daily use ────────────────────────────────────────────
+  // ─── Step 10: Daily use ───────────────────────────────────────────
   {
     id: "daily-use",
-    number: 9,
+    number: 10,
     title: "Using Your Agent Every Day",
-    subtitle: "Building the habit that makes this actually valuable",
+    subtitle: "The habits that make this actually valuable",
     emoji: "🔄",
     time: "5 min read",
     sections: [
       {
         type: "text",
-        text: "The setup is done. Now the most important thing: building the habit of actually using it. Your agent gets more valuable the more you interact with it — it learns your patterns, preferences, and the context of your work over time."
+        text: "Setup is done. Your agent is live, connected to Discord and your dashboard. Now the most important thing is actually using it. The more you interact, the more useful it becomes."
       },
       {
         type: "heading",
-        title: "Morning habits (takes 2 minutes)"
+        title: "Morning (2 minutes)"
       },
       {
         type: "checklist",
         items: [
-          "Open your agent dashboard (use the bookmark you saved)",
-          "Say: \"Good morning — here's what happened yesterday: [quick summary]. What should I focus on today?\"",
-          "Update it on anything important that changed since your last conversation"
+          "Open Discord or your dashboard bookmark",
+          "Say: \"Good morning — here's what's on my plate today: [quick summary]. What should I focus on?\"",
+          "Tell it anything important that changed"
         ]
       },
       {
         type: "heading",
-        title: "Things your agent is great at"
+        title: "Things your agent handles well"
       },
       {
         type: "checklist",
         items: [
-          "Writing first drafts — emails, proposals, social posts, reports",
-          "Researching topics and summarizing what you need to know",
-          "Thinking through decisions — just describe the situation and ask for input",
-          "Reminding you of things — \"What did I tell you about my client ABC Company?\"",
-          "Breaking down big projects into smaller steps",
-          "Reviewing and improving writing you've already done",
-          "Answering questions about anything — business, technical, personal"
+          "First drafts — emails, proposals, social posts, reports",
+          "Research — summarize any topic in plain English",
+          "Decision-making — describe the situation, ask for its take",
+          "Memory — \"What did I tell you about [client/project]?\"",
+          "Breaking down big projects into next steps",
+          "Reviewing and improving writing you've already done"
         ]
       },
       {
         type: "callout-amber",
-        label: "⚠️ Update your USER.md as your life changes",
-        text: "When your priorities shift, new projects start, or something important changes — open your USER.md and update it. Your agent reads it every session. A stale profile = less useful answers. Plan on refreshing it every few weeks."
+        label: "⚠️ Update your USER.md as things change",
+        text: "When your priorities shift or new projects start — open USER.md and update it. Your agent reads it every session. Stale profile = less useful responses."
       },
       {
-        type: "callout-tip",
-        label: "💡 The more context, the better",
-        text: "Your agent already knows you from SOUL.md and USER.md. But every time you add context in conversation — \"The client I'm working on is nervous about committing because of their Q3 budget\" — it uses that to give you sharper, more relevant responses."
-      } as Section
+        type: "callout-green",
+        label: "💡 The more context you give, the sharper the responses",
+        text: "Your agent knows you from SOUL.md and USER.md. But adding context in conversation — \"This client is nervous about the timeline because they had a bad experience with contractors before\" — makes every answer more relevant and specific."
+      }
     ]
   },
 
-  // ─── Step 10: Quick reference ────────────────────────────────────
+  // ─── Step 11: Quick reference ─────────────────────────────────────
   {
     id: "quick-reference",
-    number: 10,
+    number: 11,
     title: "Quick Reference",
-    subtitle: "Commands you might need — save this page",
+    subtitle: "Commands you might need — bookmark this page",
     emoji: "📋",
     time: "Reference",
     sections: [
       {
         type: "callout-blue",
-        label: "💡 Bookmark this page",
-        text: "This reference page is always here when you need it. Save it to your browser bookmarks so you can find it anytime."
+        label: "📌 Bookmark this page",
+        text: "This is your reference card. It's always here when you need it."
       },
       {
         type: "heading",
@@ -735,37 +825,42 @@ at the start of every conversation.`
       },
       {
         type: "code",
-        codeLabel: "Open the dashboard in your browser",
+        codeLabel: "Open the dashboard",
         code: "openclaw dashboard"
       },
       {
         type: "code",
-        codeLabel: "Start your agent if it stopped",
+        codeLabel: "Start your agent (if it stopped)",
         code: "openclaw gateway start"
       },
       {
         type: "code",
-        codeLabel: "Restart after making changes",
+        codeLabel: "Restart after config changes",
         code: "openclaw gateway restart"
       },
       {
         type: "heading",
-        title: "If something breaks"
+        title: "When something breaks"
       },
       {
         type: "code",
-        codeLabel: "Run a full health check",
+        codeLabel: "Full health check",
         code: "openclaw doctor"
       },
       {
         type: "code",
-        codeLabel: "See what's happening in real time",
+        codeLabel: "Watch live logs",
         code: "openclaw logs --follow"
       },
       {
         type: "code",
-        codeLabel: "Fix a Claude authentication error",
+        codeLabel: "Re-authenticate Claude",
         code: "openclaw models auth login --provider anthropic"
+      },
+      {
+        type: "code",
+        codeLabel: "Add or reconfigure a channel",
+        code: "openclaw configure --section channels"
       },
       {
         type: "code",
@@ -774,22 +869,22 @@ at the start of every conversation.`
       },
       {
         type: "heading",
-        title: "Your important files"
+        title: "Your workspace files"
       },
       {
         type: "code",
-        codeLabel: "Edit your agent's personality file",
+        codeLabel: "Edit your agent's personality",
         code: "nano ~/.openclaw/workspace/SOUL.md"
       },
       {
         type: "code",
-        codeLabel: "Edit your profile",
+        codeLabel: "Update your profile",
         code: "nano ~/.openclaw/workspace/USER.md"
       },
       {
         type: "callout-purple",
-        label: "Remember: Claude desktop is always your co-pilot",
-        text: "Copy any error. Paste it into Claude desktop. Say: \"I'm using OpenClaw and got this error: [paste]. What do I do?\" It will walk you through the fix."
+        label: "Always works:",
+        text: "Copy any error. Open Claude desktop. Say: \"I'm using OpenClaw and got this: [paste]. What do I do?\" Fixes almost everything."
       }
     ]
   }
