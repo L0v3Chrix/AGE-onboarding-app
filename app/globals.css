@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #080810;
+  --surface: #0e0e1a;
+  --surface2: #141428;
+  --border: #1e1e3a;
+  --text: #f0f0f8;
+  --muted: #7070a0;
+  --accent: #7c3aed;
+  --accent-light: #a78bfa;
+  --accent-glow: #7c3aed30;
+  --green: #10b981;
+  --amber: #f59e0b;
+  --red: #ef4444;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+  line-height: 1.7;
+}
+
+/* Step number badge */
+.step-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--accent-glow);
+  border: 1.5px solid var(--accent);
+  color: var(--accent-light);
+  font-size: 0.8rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+/* Code blocks */
+.code-block {
+  background: #0a0a14;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+  font-size: 0.875rem;
+  color: #a5b4fc;
+  overflow-x: auto;
+  position: relative;
+  line-height: 1.6;
+}
+
+.code-inline {
+  background: #0a0a14;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.1em 0.4em;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 0.875em;
+  color: #a5b4fc;
+}
+
+/* Card */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.5rem;
+}
+
+.card-accent {
+  background: linear-gradient(135deg, #14103a, #0e0e1a);
+  border: 1px solid #2a1a5e;
+  border-radius: 14px;
+  padding: 1.5rem;
+}
+
+/* Warning / tip callouts */
+.callout-tip {
+  background: #0a1a12;
+  border: 1px solid #065f46;
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  color: #6ee7b7;
+  font-size: 0.9rem;
+}
+
+.callout-warn {
+  background: #1a140a;
+  border: 1px solid #92400e;
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  color: #fcd34d;
+  font-size: 0.9rem;
+}
+
+.callout-info {
+  background: #0a0e1a;
+  border: 1px solid #1e3a8a;
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  color: #93c5fd;
+  font-size: 0.9rem;
+}
+
+/* Progress indicator */
+.progress-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border);
+  transition: background 0.3s;
+}
+.progress-dot.active {
+  background: var(--accent);
+}
+.progress-dot.done {
+  background: var(--green);
+}
